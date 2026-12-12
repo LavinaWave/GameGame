@@ -1,0 +1,30 @@
+body {
+    background-color: #6dc4ed;
+}
+p {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 60px;
+}
+h1 {
+    text-align: center;
+    font-size: 50px;
+}
+.field {
+    background-color: #70b45e;
+    width: 45vw;
+    height: 57vh;
+    margin: 0 auto;
+    border: 1px solid black;
+    border-radius: 20px;
+    gap: 5px;
+    padding: 10px;
+    align-content: start;
+    
+    
+}
+.field img{
+    width: 35%;
+    height: 30%;
+    
+}
