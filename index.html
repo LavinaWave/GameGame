@@ -7,22 +7,43 @@
     <title>Whac-A-Mole</title>
 </head>
 <body>
-    <h1>Whac-A-Mole</h1>
-    <p>Player: Lavinka</p>
+     <h1>Whac-A-Mole</h1>
+     <p id="WriteName">Player: </p>
     <nav id="nav">
-        <!-- menu goes here -->
     </nav>
 
     <section id="profile">
-        <!-- form for saving user name goes here -->
+        <form id="username-form">
+        <input type="text" 
+        id="username" 
+        name="username"
+        required
+        minlength="3"
+        maxlength="20"
+        autofocus
+        placeholder="Enter your name"> 
+        <input type="submit" value="Save" id="save-button">
+        </form>
+        <!-- menu goes here -->  <!-- form for saving user name goes here -->
 
     </section>
 
-    <section id="game">
+    <section id="game" style="display: none;">
+        <p id="result">&nbsp;</p>
         <div class = "field">
-            <img src="forgamemole.png" alt="Mole" class="mole" id="mole">
+            <img src="forgamemole.png" alt="Mole" class="mole" id="moledown">
+            <img src="forgamemole.png" alt="Mole" class="mole" id="moledown">
+            <img src="forgamemole.png" alt="Mole" class="mole" id="moledown">
+            <img src="forgamemole.png" alt="Mole" class="mole" id="moledown">
+            <img src="forgamemole.png" alt="Mole" class="mole" id="moledown">
+            <img src="forgamemole.png" alt="Mole" class="mole" id="moledown">
+            <img src="forgamemole.png" alt="Mole" class="mole" id="moledown">
+            <img src="forgamemole.png" alt="Mole" class="mole" id="moledown">
+            <img src="forgamemole.png" alt="Mole" class="mole" id="moledown">
 
         </div>
+        <button id="start-button">Start Game</button>
+        <p id="seconds"></p>
         <!-- the actual game goes here -->
 
     </section>
