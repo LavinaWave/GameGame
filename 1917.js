@@ -159,7 +159,6 @@ document.getElementById("start-button").addEventListener("click", function () {
 
 
     console.log("Game started!");
-    // You can add your game initialization code here
 });
 
  ShowScores();
