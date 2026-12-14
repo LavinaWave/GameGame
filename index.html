@@ -8,9 +8,8 @@
 </head>
 <body>
      <h1>Whac-A-Mole</h1>
-     <p id="WriteName">Player: </p>
-    <nav id="nav">
-    </nav>
+    <nav id="nav"></nav>
+    
 
     <section id="profile">
         <form id="username-form">
@@ -28,7 +27,8 @@
 
     </section>
 
-    <section id="game" style="display: none;">
+    <section id="game">
+        <p id="WriteName">Player: </p>
         <p id="result">&nbsp;</p>
         <div class = "field">
             <img src="forgamemole.png" alt="Mole" class="mole" id="moledown">
@@ -49,8 +49,10 @@
     </section>
 
     <section id="high-score">
+        <h1>High Scores</h1>
+        <ol id="score-list">
         <!-- list of high scores goes here -->
-
+        </ol>
     </section>
     
     <script src="1917.js"></script>

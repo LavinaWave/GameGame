@@ -6,14 +6,48 @@ let misses = 0;
 let moletimer = null;
 let Gametimer;
 let flag = false;
+let username = localStorage.getItem("username") || null;
 
-document.getElementById("username-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    const username = document.getElementById("username").value;
-    document.getElementById("WriteName").textContent = "Player: " + username;
-    document.getElementById("profile").style.display = "none";
-    document.getElementById("game").style.display = "block";
+const Menu = [
+    {title: "Profile", section: "profile"},
+    {title: "Game", section: "game"},
+    {title: "High Scores", section: "high-score"}
+]
+
+function LetsShowOnlyoneOfThisThings(section) {
+    if (section == "game" && !localStorage.getItem("username")) {
+        section = "profile";
+    }
+    Menu.forEach(item => {
+        document.getElementById(item.section).classList.add("hidden");
+    });
+    document.getElementById(section).classList.remove("hidden");
+
+    if (section == "high-score") {
+        ShowScores();
+    }
+}
+function CreateMenu() {
+
+    Menu.forEach(item => {
+    const button = document.createElement("button");
+    button.textContent = item.title;
+    button.addEventListener("click", () => {
+        LetsShowOnlyoneOfThisThings(item.section);
+
+    });
+    document.getElementById("nav").appendChild(button);
 });
+}
+
+function SaveUsername(i) {
+    i.preventDefault(); 
+    username = document.getElementById("username").value;
+    localStorage.setItem("username", username);
+    document.getElementById("WriteName").textContent = "Player: " + username;
+    LetsShowOnlyoneOfThisThings("game");
+}
+
 
 function ChangeMole() {
     mole.forEach(m => {
@@ -32,6 +66,38 @@ function YouMissed(){
 function restartmoletimer() {
     clearInterval(moletimer);
     moletimer = setInterval(YouMissed, 500);
+}
+function SaveScore(score) {
+    const scoreData = {
+        username: username,
+        score: score,  
+        date: new Date().toISOString()
+    };
+    let scores = JSON.parse(localStorage.getItem("scores")) || [];
+    scores.push(scoreData);
+    localStorage.setItem("scores", JSON.stringify(scores));
+}
+function ShowScores() {
+    const scores = JSON.parse(localStorage.getItem("scores")) || [];
+    scores.sort((a, b) => 
+    {
+        if (a.score === b.score) {
+            return 0;
+        }
+        else if (a.score < b.score) {
+            return 1;
+        }
+        else {
+            return -1;
+        }
+    });
+    const scoreList = document.getElementById("score-list");
+    scoreList.textContent = "";
+    scores.forEach(score => {
+        const li = document.createElement("li");
+        li.textContent = `${score.username}: ${score.score} (${new Date(score.date).toLocaleString()})`;
+        scoreList.appendChild(li);
+    });
 }
 
 
@@ -80,6 +146,8 @@ document.getElementById("start-button").addEventListener("click", function () {
             document.getElementById("start-button").disabled = false;
             document.getElementById("seconds").textContent = "";
             document.getElementById("result").textContent = "GAME OVER! " + score + " Hits and " + misses + " Misses. Score: " + (score / (misses + score) * 100).toFixed(2) + "%";
+            SaveScore(score);
+            ShowScores();
             score = 0;
             misses = 0;
 
@@ -94,6 +162,15 @@ document.getElementById("start-button").addEventListener("click", function () {
     console.log("Game started!");
     // You can add your game initialization code here
 });
+
+ ShowScores();
+    CreateMenu(); 
+    document.getElementById("username-form").addEventListener("submit", SaveUsername);
+    if (username) {
+        document.getElementById("WriteName").textContent = "Player: " + username;
+    }
+    LetsShowOnlyoneOfThisThings("game");
+    
 
 
 

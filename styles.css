@@ -60,3 +60,30 @@ h1 {
     height: 70px;
 
 }
+.hidden {
+    display: none;
+}
+#nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+#nav button {
+    font-size: 20px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 10px;
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+}
+#high-score {
+    text-align: center;
+    margin-top: 20px;
+}
+#score-list {
+    font-size: 20px;
+    list-style-position: inside;
+    padding: 0;
+}
