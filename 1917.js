@@ -40,8 +40,7 @@ function CreateMenu() {
 });
 }
 
-function SaveUsername(i) {
-    i.preventDefault(); 
+function SaveUsername() { 
     username = document.getElementById("username").value;
     localStorage.setItem("username", username);
     document.getElementById("WriteName").textContent = "Player: " + username;
