@@ -72,7 +72,7 @@ function SaveScore(score) {
     const scoreData = {
         username: username,
         score: score + "%",  
-        date: new Date().toISOString()
+        date: new Date()
     };
     let scores = JSON.parse(localStorage.getItem("scores")) || [];
     scores.push(scoreData);
@@ -93,11 +93,26 @@ function ShowScores() {
         }
     });
     const scoreList = document.getElementById("score-list");
-    scoreList.textContent = "";
-    scores.forEach(score => {
-        const li = document.createElement("li");
-        li.textContent = `${score.username}: ${score.score} (${new Date(score.date).toLocaleString()})`;
-        scoreList.appendChild(li);
+    scores.forEach((score, index) => {
+        const row = document.createElement("tr");
+        
+        const cell1 = document.createElement("td");
+        cell1.textContent = index + 1;
+        row.appendChild(cell1);
+
+        const cell2 = document.createElement("td");
+        cell2.textContent = score.username;
+        row.appendChild(cell2);
+
+        const cell3 = document.createElement("td");
+        cell3.textContent = score.score;
+        row.appendChild(cell3);
+
+        const cell4 = document.createElement("td");
+        cell4.textContent = new Date(score.date).toLocaleDateString();
+        row.appendChild(cell4);
+
+        scoreList.appendChild(row);
     });
 }
 
@@ -165,7 +180,7 @@ document.getElementById("start-button").addEventListener("click", function () {
     console.log("Game started!");
 });
 
- ShowScores();
+   ShowScores();
     CreateMenu(); 
     document.getElementById("username-form").addEventListener("submit", SaveUsername);
     if (username) {
