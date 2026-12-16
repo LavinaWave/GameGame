@@ -7,6 +7,8 @@ let moletimer = null;
 let Gametimer;
 let flag = false;
 let username = localStorage.getItem("username") || null;
+const audio = new Audio("improved-bonk-sound.mp3");
+const audio2 = new Audio("missed-punch.mp3");
 
 const Menu = [
     {title: "Profile", section: "profile"},
@@ -40,7 +42,8 @@ function CreateMenu() {
 });
 }
 
-function SaveUsername() { 
+function SaveUsername() {
+ 
     username = document.getElementById("username").value;
     localStorage.setItem("username", username);
     document.getElementById("WriteName").textContent = "Player: " + username;
@@ -69,7 +72,7 @@ function restartmoletimer() {
 function SaveScore(score) {
     const scoreData = {
         username: username,
-        score: score,  
+        score: score + "%",  
         date: new Date().toISOString()
     };
     let scores = JSON.parse(localStorage.getItem("scores")) || [];
@@ -108,12 +111,14 @@ mole.forEach(m => {
         }
         if (m.id === "moleup") {
             score++;
+            audio.play();
             ChangeMole();
             restartmoletimer();
             document.getElementById("result").textContent = "Hit";
         }
         else if (m.id === "moledown") {
             misses++;
+            audio2.play();
             document.getElementById("result").textContent = "Miss";
         }
     });
@@ -145,7 +150,7 @@ document.getElementById("start-button").addEventListener("click", function () {
             document.getElementById("start-button").disabled = false;
             document.getElementById("seconds").textContent = "";
             document.getElementById("result").textContent = "GAME OVER! " + score + " Hits and " + misses + " Misses. Score: " + (score / (misses + score) * 100).toFixed(2) + "%";
-            SaveScore(score);
+            SaveScore((score / (misses + score) * 100).toFixed(2));
             ShowScores();
             score = 0;
             misses = 0;
