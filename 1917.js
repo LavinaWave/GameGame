@@ -43,7 +43,6 @@ function CreateMenu() {
 }
 
 function SaveUsername() {
- 
     username = document.getElementById("username").value;
     localStorage.setItem("username", username);
     document.getElementById("WriteName").textContent = "Player: " + username;
@@ -164,7 +163,6 @@ document.getElementById("start-button").addEventListener("click", function () {
 
 
     console.log("Game started!");
-    // You can add your game initialization code here
 });
 
  ShowScores();
