@@ -27,7 +27,6 @@ function LetsShowOnlyoneOfThisThings(section) {
 
 }
 function CreateMenu() {
-
     Menu.forEach(item => {
     const button = document.createElement("button");
     button.textContent = item.title;
