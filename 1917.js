@@ -25,9 +25,6 @@ function LetsShowOnlyoneOfThisThings(section) {
     });
     document.getElementById(section).classList.remove("hidden");
 
-    if (section == "high-score") {
-        ShowScores();
-    }
 }
 function CreateMenu() {
 
@@ -78,7 +75,7 @@ function SaveScore(score) {
     scores.push(scoreData);
     localStorage.setItem("scores", JSON.stringify(scores));
 }
-function ShowScores() {
+function CreateScores() {
     const scores = JSON.parse(localStorage.getItem("scores")) || [];
     scores.sort((a, b) => 
     {
@@ -180,7 +177,7 @@ document.getElementById("start-button").addEventListener("click", function () {
     console.log("Game started!");
 });
 
-   ShowScores();
+   CreateScores();
     CreateMenu(); 
     document.getElementById("username-form").addEventListener("submit", SaveUsername);
     if (username) {
