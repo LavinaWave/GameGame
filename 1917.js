@@ -64,18 +64,7 @@ function restartmoletimer() {
     clearInterval(moletimer);
     moletimer = setInterval(YouMissed, 500);
 }
-function SaveScore(score) {
-    const scoreData = {
-        username: username,
-        score: score + "%",  
-        date: new Date()
-    };
-    let scores = JSON.parse(localStorage.getItem("scores")) || [];
-    scores.push(scoreData);
-    localStorage.setItem("scores", JSON.stringify(scores));
-}
-function CreateScores() {
-    const scores = JSON.parse(localStorage.getItem("scores")) || [];
+function CreateScores(scores) {
     scores.sort((a, b) => 
     {
         if (a.score === b.score) {
@@ -89,6 +78,7 @@ function CreateScores() {
         }
     });
     const scoreList = document.getElementById("score-list");
+    scoreList.textContent = "";
     scores.forEach((score, index) => {
         const row = document.createElement("tr");
         
@@ -112,6 +102,17 @@ function CreateScores() {
     });
 }
 
+function SaveScore(score) {
+    const scoreData = {
+        username: username,
+        score: score + "%",  
+        date: new Date()
+    };
+    let scores = JSON.parse(localStorage.getItem("scores")) || [];
+    scores.push(scoreData);
+    localStorage.setItem("scores", JSON.stringify(scores));
+    CreateScores(scores);
+}
 
 mole.forEach(m => {
     m.addEventListener("click", function () {
@@ -161,7 +162,6 @@ document.getElementById("start-button").addEventListener("click", function () {
             document.getElementById("seconds").textContent = "";
             document.getElementById("result").textContent = "GAME OVER! " + score + " Hits and " + misses + " Misses. Score: " + (score / (misses + score) * 100).toFixed(2) + "%";
             SaveScore((score / (misses + score) * 100).toFixed(2));
-            ShowScores();
             score = 0;
             misses = 0;
 
@@ -175,8 +175,8 @@ document.getElementById("start-button").addEventListener("click", function () {
 
     console.log("Game started!");
 });
-
-   CreateScores();
+   const scores = JSON.parse(localStorage.getItem("scores")) || [];
+   CreateScores(scores);
     CreateMenu(); 
     document.getElementById("username-form").addEventListener("submit", SaveUsername);
     if (username) {
